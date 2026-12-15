@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơn Ca AI – Bảo tồn Di sản Then - Tính & Truyện cổ Tày, Nùng Cao Lộc</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigoCham: {
+                            DEFAULT: '#1B2A4A',
+                            dark: '#0F1C36',
+                            light: '#2A3F6D'
+                        },
+                        goldBronze: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8A24'
+                        },
+                        jadeMountain: {
+                            DEFAULT: '#2E8B57',
+                            light: '#3CB371',
+                            dark: '#1F613D'
+                        },
+                        ricePaper: {
+                            DEFAULT: '#FAF7F0',
+                            dark: '#EFE9DB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Họa tiết thổ cẩm Tày - Nùng hình học tinh tế */
+        .brocade-pattern {
+            background-color: #1B2A4A;
+            background-image: 
+                radial-gradient(#D4AF37 1.2px, transparent 1.2px),
+                radial-gradient(#2E8B57 1.2px, #1B2A4A 1.2px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .brocade-border {
+            height: 8px;
+            background-image: repeating-linear-gradient(
+                45deg,
+                #D4AF37 0px,
+                #D4AF37 6px,
+                #1B2A4A 6px,
+                #1B2A4A 12px,
+                #2E8B57 12px,
+                #2E8B57 18px,
+                #FAF7F0 18px,
+                #FAF7F0 24px
+            );
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .glass-dark {
+            background: rgba(15, 28, 54, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hiệu ứng rung dây đàn Tính */
+        @keyframes stringPluck {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-4px); }
+            40% { transform: translateX(4px); }
+            60% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+            100% { transform: translateX(0); }
+        }
+        .plucking {
+            animation: stringPluck 0.35s ease-out;
+        }
+
+        /* Hiệu ứng sóng âm thanh */
+        @keyframes soundWave {
+            0%, 100% { height: 20%; }
+            50% { height: 95%; }
+        }
+        .wave-bar {
+            animation: soundWave 0.8s ease-in-out infinite;
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1B2A4A;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="bg-ricePaper text-indigoCham-dark font-sans antialiased selection:bg-goldBronze selection:text-indigoCham-dark">
+
+    <!-- Thông báo Toast (Thay thế alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Thanh điều hướng (Header) -->
+    <header class="sticky top-0 z-40 bg-indigoCham-dark/95 backdrop-blur-md text-ricePaper border-b border-goldBronze/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Sơn Ca AI & Đàn Tính cách điệu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-goldBronze to-amber-600 p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-indigoCham-dark rounded-[14px] flex items-center justify-center">
+                            <!-- SVG Đàn Tính & Chim Sơn Ca cách điệu -->
+                            <svg class="w-7 h-7 text-goldBronze" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="24" r="8" stroke="currentColor" stroke-width="2.2" fill="#2E8B57" fill-opacity="0.25"/>
+                                <line x1="18" y1="3" x2="18" y2="32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M14 5H22M15 9H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M23 11C26 9 29 10 30 12C27 13 25 14 23 11Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-white">Sơn Ca <span class="text-goldBronze">AI</span></span>
+                            <span class="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-jadeMountain/30 text-emerald-300 border border-emerald-500/30 font-semibold">Cao Lộc • Lạng Sơn</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 hidden sm:block">Bảo tồn & Diễn xướng Dân ca Then - Đàn Tính</p>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#su-menh" class="text-slate-200 hover:text-goldBronze transition-colors">Sứ mệnh</a>
+                    <a href="#studio" class="text-slate-200 hover:text-goldBronze transition-colors">Trải nghiệm AI</a>
+                    <a href="#ban-do" onclick="switchTab('map')" class="text-slate-200 hover:text-goldBronze transition-colors">Bản đồ Âm thanh</a>
+                    <a href="#kien-truc" class="text-slate-200 hover:text-goldBronze transition-colors">Công nghệ lõi</a>
+                    <a href="#studio" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-goldBronze to-amber-500 text-indigoCham-dark font-bold shadow-md hover:shadow-goldBronze/30 hover:brightness-105 transition-all flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Khám phá Studio</span>
+                    </a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-goldBronze hover:bg-indigoCham-light transition-colors" aria-label="Mở menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-indigoCham-dark border-t border-goldBronze/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#su-menh" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-indigoCham hover:text-goldBronze">Sứ mệnh & Đối tượng</a>
+            <a href="#studio" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-indigoCham hover:text-goldBronze">Phòng Studio AI Tương tác</a>
+            <a href="#studio" onclick="switchTab('map')" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-indigoCham hover:text-goldBronze">Bản đồ Văn hóa Cao Lộc</a>
+            <a href="#kien-truc" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-indigoCham hover:text-goldBronze">Kiến trúc Công nghệ AI</a>
+        </div>
+        <div class="brocade-border"></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-indigoCham-dark text-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Nền họa tiết thổ cẩm mờ & ánh sáng núi rừng Mẫu Sơn -->
+        <div class="absolute inset-0 brocade-pattern opacity-35"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-jadeMountain/25 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-goldBronze/20 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Nội dung giới thiệu -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-dark text-goldBronze-light text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Dự án Chuyển đổi số Di sản Văn hóa Tày - Nùng</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold leading-tight text-white">
+                        Đánh thức hồn <span class="text-goldBronze">Then - Tính</span> & Sử thi <span class="text-emerald-400">Cao Lộc</span> bằng Trí tuệ Nhân tạo
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <strong class="text-white">Sơn Ca AI</strong> là hệ sinh thái học tập, phục dựng và diễn xướng tương tác đa nền tảng — giúp thế hệ trẻ Cao Lộc (Lạng Sơn) tự hào học hát Then, gảy đàn Tính, giao tiếp tiếng bản địa và lắng nghe kho tàng truyện cổ sống động.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#studio" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-goldBronze to-amber-500 text-indigoCham-dark font-bold text-base shadow-xl shadow-goldBronze/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                            <span>Trải nghiệm Luyện hát & Đàn Tính</span>
+                        </a>
+                        <a href="#kien-truc" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-dark text-white font-semibold text-base hover:bg-indigoCham-light/60 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="cpu" class="w-5 h-5 text-goldBronze"></i>
+                            <span>Kiến trúc Công nghệ AI</span>
+                        </a>
+                    </div>
+
+                    <!-- Thống kê nhanh -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-goldBronze">5 Hệ</div>
+                            <div class="text-xs sm:text-sm text-slate-300">Âm ngũ cung Đàn Tính</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-emerald-400">Song ngữ</div>
+                            <div class="text-xs sm:text-sm text-slate-300">Tày / Nùng – Tiếng Việt</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-2xl sm:text-3xl font-bold text-goldBronze">AI Core</div>
+                            <div class="text-xs sm:text-sm text-slate-300">Chấm điểm & Kể chuyện</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ mô phỏng trực quan bên phải -->
+                <div class="lg:col-span-5">
+                    <div class="glass-dark rounded-3xl p-6 sm:p-7 shadow-2xl relative">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-jadeMountain/30 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                                    <i data-lucide="audio-waveform" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-base">Bộ Phân tích Diễn xướng AI</h3>
+                                    <p class="text-xs text-emerald-300">Sẵn sàng nhận diện âm sắc Cao Lộc</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-goldBronze/20 text-goldBronze text-xs font-semibold">Live Demo</span>
+                        </div>
+
+                        <!-- Hiệu ứng sóng âm mô phỏng -->
+                        <div class="bg-indigoCham-dark/90 rounded-2xl p-4 mb-5 border border-white/10">
+                            <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                                <span>Làn điệu: <strong class="text-goldBronze-light">Then Mời Trầu (Cao Lộc)</strong></span>
+                                <span>Nhịp: 2/4 • Ngũ cung</span>
+                            </div>
+                            <div class="h-16 flex items-center justify-center gap-1.5 px-2">
+                                <div class="w-1.5 bg-goldBronze rounded-full wave-bar" style="animation-delay: 0.1s"></div>
+                                <div class="w-1.5 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.3s"></div>
+                                <div class="w-1.5 bg-goldBronze rounded-full wave-bar" style="animation-delay: 0.5s"></div>
+                                <div class="w-1.5 bg-amber-300 rounded-full wave-bar" style="animation-delay: 0.2s"></div>
+                                <div class="w-1.5 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.6s"></div>
+                                <div class="w-1.5 bg-goldBronze rounded-full wave-bar" style="animation-delay: 0.4s"></div>
+                                <div class="w-1.5 bg-emerald-300 rounded-full wave-bar" style="animation-delay: 0.15s"></div>
+                                <div class="w-1.5 bg-goldBronze rounded-full wave-bar" style="animation-delay: 0.45s"></div>
+                                <div class="w-1.5 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.25s"></div>
+                                <div class="w-1.5 bg-amber-300 rounded-full wave-bar" style="animation-delay: 0.55s"></div>
+                                <div class="w-1.5 bg-goldBronze rounded-full wave-bar" style="animation-delay: 0.35s"></div>
+                                <div class="w-1.5 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.1s"></div>
+                            </div>
+                            <p class="text-center font-serif italic text-sm text-goldBronze-light mt-2">
+                                "Slương căn pây lẩu then ơi, mả pây ăn khẩu..."
+                            </p>
+                        </div>
+
+                        <!-- 3 trụ cột AI -->
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-8 h-8 rounded-lg bg-goldBronze/20 text-goldBronze flex items-center justify-center font-bold text-sm">01</span>
+                                <div class="text-xs sm:text-sm">
+                                    <p class="font-semibold text-white">Speech & Audio AI (Whisper + Librosa)</p>
+                                    <p class="text-slate-400 text-xs">Chấm điểm cao độ, luyến láy & phát âm tiếng Tày - Nùng</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-8 h-8 rounded-lg bg-jadeMountain/30 text-emerald-300 flex items-center justify-center font-bold text-sm">02</span>
+                                <div class="text-xs sm:text-sm">
+                                    <p class="font-semibold text-white">GenAI Storytelling (Gemini + Nhạc Tính AI)</p>
+                                    <p class="text-slate-400 text-xs">Phục dựng truyện cổ Mẫu Sơn, Đồng Đăng đa giọng kể</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-sm">03</span>
+                                <div class="text-xs sm:text-sm">
+                                    <p class="font-semibold text-white">Bản đồ Âm thanh & Gia sư Đàn Tính Ảo</p>
+                                    <p class="text-slate-400 text-xs">Tương tác trực quan dành cho học sinh nội trú Cao Lộc</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phần Sứ mệnh, Bài toán thực tế & Đối tượng hưởng lợi -->
+    <section id="su-menh" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-jadeMountain bg-jadeMountain/10 px-3 py-1 rounded-full">Bối cảnh & Sứ mệnh</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-indigoCham-dark mt-3">
+                Gìn giữ mạch nguồn văn hóa vùng biên viễn Cao Lộc
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Từ thực tiễn nguy cơ mai một làn điệu Then, Sli, Lượn và tiếng nói bản địa trong giới trẻ, Sơn Ca AI biến di sản tĩnh thành tài sản số sống động.
+            </p>
+        </div>
+
+        <!-- 3 Mục tiêu cốt lõi -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all border-t-4 border-t-indigoCham">
+                <div class="w-12 h-12 rounded-2xl bg-indigoCham text-goldBronze flex items-center justify-center mb-4">
+                    <i data-lucide="music" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-indigoCham-dark mb-2">1. Học hát Then & Đàn Tính sống động</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Thay thế băng đĩa cũ khô khan bằng trợ lý AI phân tích cao độ, nhịp phách thời gian thực và mô phỏng đàn Tính ngũ cung trực quan, tạo hứng thú qua cơ chế chấm điểm Gamification.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all border-t-4 border-t-jadeMountain">
+                <div class="w-12 h-12 rounded-2xl bg-jadeMountain text-white flex items-center justify-center mb-4">
+                    <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-indigoCham-dark mb-2">2. Số hóa & Phục dựng Truyện cổ</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Ứng dụng AI sinh tạo biên dịch song ngữ Việt – Tày/Nùng, tái hiện giọng kể truyền cảm của nghệ nhân cao tuổi hòa quyện cùng âm thanh đàn Tính bản địa.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all border-t-4 border-t-goldBronze">
+                <div class="w-12 h-12 rounded-2xl bg-goldBronze text-indigoCham-dark flex items-center justify-center mb-4">
+                    <i data-lucide="globe-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-indigoCham-dark mb-2">3. Tài sản số & Quảng bá Du lịch</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Xây dựng Bản đồ Văn hóa Âm thanh Cao Lộc (Audio Map), kết nối nhà trường, nghệ nhân và du khách khám phá bản sắc Mẫu Sơn – Đồng Đăng.
+                </p>
+            </div>
+        </div>
+
+        <!-- Đối tượng hưởng lợi -->
+        <div class="bg-indigoCham rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-goldBronze mb-6 text-center">Đối tượng Hưởng lợi Trực tiếp</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                    <div class="flex items-center gap-2.5 font-bold text-emerald-300 mb-1.5">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                        <span>Học sinh Cao Lộc</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">Học sinh nội trú, bán trú THCS/THPT tiếp cận văn hóa dân tộc qua smartphone, máy tính đầy hứng khởi.</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                    <div class="flex items-center gap-2.5 font-bold text-goldBronze-light mb-1.5">
+                        <i data-lucide="presentation" class="w-5 h-5"></i>
+                        <span>Giáo viên Địa phương</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">Nguồn học liệu số chuẩn hóa cho môn Giáo dục địa phương tỉnh Lạng Sơn và hoạt động ngoại khóa.</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                    <div class="flex items-center gap-2.5 font-bold text-amber-300 mb-1.5">
+                        <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                        <span>Nghệ nhân Dân gian</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">Lưu giữ giọng hát, ngón đàn quý giá thành di sản số bền vững truyền lại cho thế hệ mai sau.</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                    <div class="flex items-center gap-2.5 font-bold text-sky-300 mb-1.5">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                        <span>Khách Du lịch</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">Trải nghiệm âm thanh bản địa chân thực khi tham quan Mẫu Sơn, Đền Mẫu Đồng Đăng, bản làng Nùng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC TRẢI NGHIỆM TƯƠNG TÁC (INTERACTIVE STUDIO) -->
+    <section id="studio" class="py-16 sm:py-20 bg-ricePaper-dark/70 border-y border-goldBronze/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigoCham bg-goldBronze/30 px-3 py-1 rounded-full">Phòng Lab Văn hóa Số</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-indigoCham-dark mt-3">
+                    Trải nghiệm Sơn Ca AI Studio
+                </h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Tương tác trực tiếp với 5 phân hệ AI: Luyện hát Then, Gảy đàn Tính ảo, Kể chuyện cổ Cao Lộc, Từ điển phát âm và Bản đồ di sản.
+                </p>
+            </div>
+
+            <!-- Thanh điều hướng 5 Tabs -->
+            <div class="flex overflow-x-auto pb-3 mb-8 gap-2 sm:justify-center no-scrollbar" role="tablist">
+                <button onclick="switchTab('sing')" id="tab-btn-sing" class="tab-btn active shrink-0 px-4 sm:px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all bg-indigoCham text-goldBronze shadow-md">
+                    <i data-lucide="mic-2" class="w-4 h-4"></i>
+                    <span>1. Luyện hát Then AI</span>
+                </button>
+                <button onclick="switchTab('tinh')" id="tab-btn-tinh" class="tab-btn shrink-0 px-4 sm:px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all bg-white text-indigoCham hover:bg-indigoCham/10 border border-goldBronze/30">
+                    <i data-lucide="music-4" class="w-4 h-4"></i>
+                    <span>2. Gia sư Đàn Tính</span>
+                </button>
+                <button onclick="switchTab('story')" id="tab-btn-story" class="tab-btn shrink-0 px-4 sm:px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all bg-white text-indigoCham hover:bg-indigoCham/10 border border-goldBronze/30">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>3. Kể chuyện Cao Lộc</span>
+                </button>
+                <button onclick="switchTab('dict')" id="tab-btn-dict" class="tab-btn shrink-0 px-4 sm:px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all bg-white text-indigoCham hover:bg-indigoCham/10 border border-goldBronze/30">
+                    <i data-lucide="languages" class="w-4 h-4"></i>
+                    <span>4. Từ điển Tày - Nùng</span>
+                </button>
+                <button onclick="switchTab('map')" id="tab-btn-map" class="tab-btn shrink-0 px-4 sm:px-5 py-3 rounded-2xl font-semibold text-sm flex items-center gap-2 transition-all bg-white text-indigoCham hover:bg-indigoCham/10 border border-goldBronze/30">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    <span>5. Audio Map Cao Lộc</span>
+                </button>
+            </div>
+
+            <!-- ================= TAB 1: LUYỆN HÁT THEN CÙNG AI ================= -->
+            <div id="panel-sing" class="tab-panel glass-card rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-goldBronze/20">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-jadeMountain text-white text-xs font-bold">Speech & Audio AI</span>
+                            <h3 class="font-serif text-2xl font-bold text-indigoCham-dark">Phòng Luyện Hát Then – Sli – Lượn</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1">Nghe giai điệu đàn Tính mẫu, hát theo lời song ngữ và nhận chấm điểm AI chi tiết.</p>
+                    </div>
+                    <!-- Chọn làn điệu -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="song-select" class="text-xs font-bold uppercase text-indigoCham">Chọn làn điệu:</label>
+                        <select id="song-select" onchange="loadSong(this.value)" class="px-4 py-2.5 rounded-xl bg-white border border-indigoCham/20 text-indigoCham-dark font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-goldBronze">
+                            <option value="moi-trau">Điệu Then Mời Trầu (Cao Lộc)</option>
+                            <option value="luon-coi">Lượn Cọi Nhớ Bản Mường</option>
+                            <option value="hat-sli">Hát Sli Giao Duyên Chợ Phiên</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 mt-6">
+                    <!-- Cột trái: Karaoke & Nhạc mẫu -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="bg-indigoCham-dark text-white rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 id="song-title" class="font-serif text-xl font-bold text-goldBronze">Điệu Then Mời Trầu</h4>
+                                    <p id="song-meta" class="text-xs text-slate-300">Thể loại: Then cổ Cao Lộc • Nhịp 2/4 • Thang âm: Hò - Xự - Xang - Xê - Cống</p>
+                                </div>
+                                <button id="btn-play-sample" onclick="toggleSampleMelody()" class="px-4 py-2.5 rounded-xl bg-jadeMountain hover:bg-jadeMountain-light text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all">
+                                    <i data-lucide="play" class="w-4 h-4"></i>
+                                    <span id="btn-play-sample-text">Nghe nhạc Tính mẫu</span>
+                                </button>
+                            </div>
+
+                            <!-- Khung hiển thị lời karaoke song ngữ -->
+                            <div id="lyrics-container" class="space-y-3 my-4 max-h-64 overflow-y-auto pr-1">
+                                <!-- Render bằng JS -->
+                            </div>
+
+                            <!-- Thanh tiến trình & nốt nhạc mô phỏng -->
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                                <span id="current-note-display" class="text-goldBronze font-semibold">Nốt hiện tại: Sẵn sàng</span>
+                                <span>Âm sắc: Đàn Tính bầu 2 dây</span>
+                            </div>
+                        </div>
+
+                        <!-- Bảng điều khiển Thu âm chấm điểm -->
+                        <div class="bg-white rounded-2xl p-5 border border-goldBronze/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <button id="btn-record-sing" onclick="toggleSingRecording()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center shadow-lg transition-all shrink-0">
+                                    <i data-lucide="mic" id="record-icon" class="w-6 h-6"></i>
+                                </button>
+                                <div>
+                                    <h5 id="record-status-title" class="font-bold text-indigoCham-dark text-base">Bấm Micro để hát thử</h5>
+                                    <p id="record-status-desc" class="text-xs text-slate-500">AI sẽ phân tích cao độ, trường độ & phát âm tiếng Tày - Nùng của bạn</p>
+                                </div>
+                            </div>
+                            <!-- Sóng âm thu âm -->
+                            <div id="recording-visualizer" class="hidden flex items-center gap-1 h-10 px-4 bg-rose-50 rounded-xl border border-rose-200">
+                                <span class="w-1 bg-rose-500 rounded-full wave-bar" style="animation-delay:0.1s"></span>
+                                <span class="w-1 bg-rose-500 rounded-full wave-bar" style="animation-delay:0.3s"></span>
+                                <span class="w-1 bg-rose-500 rounded-full wave-bar" style="animation-delay:0.2s"></span>
+                                <span class="w-1 bg-rose-500 rounded-full wave-bar" style="animation-delay:0.4s"></span>
+                                <span class="w-1 bg-rose-500 rounded-full wave-bar" style="animation-delay:0.15s"></span>
+                                <span class="text-xs font-bold text-rose-600 ml-2" id="record-timer">00:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Bảng điểm & Phản hồi AI (Gamification) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-2xl p-6 border border-goldBronze/40 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-serif text-lg font-bold text-indigoCham-dark">Báo cáo Chấm điểm AI</h4>
+                                    <span id="ai-badge" class="px-3 py-1 rounded-full bg-goldBronze/20 text-indigoCham-dark text-xs font-bold">Chưa có lượt hát</span>
+                                </div>
+
+                                <!-- Điểm tổng -->
+                                <div class="text-center py-4 bg-ricePaper rounded-2xl border border-goldBronze/20 mb-5">
+                                    <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Điểm Diễn Xướng Tổng Hợp</div>
+                                    <div id="score-total" class="font-serif text-5xl font-extrabold text-indigoCham mt-1">--<span class="text-lg text-slate-400">/100</span></div>
+                                    <div id="score-rank" class="text-xs font-semibold text-jadeMountain mt-1">Hãy thu âm một đoạn để nhận đánh giá!</div>
+                                </div>
+
+                                <!-- 3 chỉ số thành phần -->
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-indigoCham-dark">1. Cao độ & Luyến láy ngũ cung</span>
+                                            <span id="score-pitch-text" class="text-jadeMountain">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div id="score-pitch-bar" class="h-full bg-jadeMountain rounded-full transition-all duration-700" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-indigoCham-dark">2. Nhịp phách khớp đàn Tính</span>
+                                            <span id="score-rhythm-text" class="text-indigoCham">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div id="score-rhythm-bar" class="h-full bg-indigoCham rounded-full transition-all duration-700" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-indigoCham-dark">3. Phát âm tiếng Tày - Nùng chuẩn</span>
+                                            <span id="score-pronounce-text" class="text-amber-600">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div id="score-pronounce-bar" class="h-full bg-goldBronze rounded-full transition-all duration-700" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nhận xét chi tiết của AI -->
+                            <div class="mt-6 p-4 rounded-xl bg-indigoCham/5 border border-indigoCham/15">
+                                <div class="flex items-center gap-2 text-xs font-bold text-indigoCham mb-1">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-goldBronze-dark"></i>
+                                    <span>Gợi ý từ Trợ lý Sơn Ca AI:</span>
+                                </div>
+                                <p id="ai-feedback-text" class="text-xs text-slate-600 leading-relaxed">
+                                    Bấm nút Micro bên trái và hát theo câu chữ hiển thị. AI hỗ trợ nhận diện micro thật hoặc mô phỏng phân tích nếu thiết bị không có mic.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 2: GIA SƯ ĐÀN TÍNH ẢO ================= -->
+            <div id="panel-tinh" class="tab-panel hidden glass-card rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-goldBronze/20">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-goldBronze text-indigoCham-dark text-xs font-bold">Web Audio Synthesizer</span>
+                            <h3 class="font-serif text-2xl font-bold text-indigoCham-dark">Gia sư Đàn Tính Ảo (Thang âm Ngũ cung)</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1">Chạm vào các phím dây đàn bên dưới (hoặc bấm phím <kbd class="px-1.5 py-0.5 bg-white border rounded text-xs">1</kbd> đến <kbd class="px-1.5 py-0.5 bg-white border rounded text-xs">5</kbd>) để gảy đàn Tính.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="startTinhTutorial()" id="btn-tinh-tutorial" class="px-4 py-2.5 rounded-xl bg-indigoCham hover:bg-indigoCham-light text-goldBronze font-semibold text-xs sm:text-sm flex items-center gap-2 shadow transition-all">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Chế độ Tập bài mẫu (Khúc dạo Then)</span>
+                        </button>
+                        <button onclick="playAutoTinhDemo()" class="px-4 py-2.5 rounded-xl bg-jadeMountain hover:bg-jadeMountain-light text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow transition-all">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>Nghe AI gảy mẫu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Thanh hướng dẫn tập bài mẫu -->
+                <div id="tinh-tutorial-bar" class="hidden mt-5 p-4 rounded-2xl bg-indigoCham-dark text-white flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-goldBronze/20 text-goldBronze flex items-center justify-center font-bold">AI</span>
+                        <div>
+                            <div class="text-xs text-slate-300">Chuỗi nốt cần gảy theo thứ tự:</div>
+                            <div id="tutorial-sequence-display" class="flex flex-wrap gap-1.5 mt-1"></div>
+                        </div>
+                    </div>
+                    <div id="tutorial-status" class="text-xs font-bold text-emerald-400">Hãy bấm phím phát sáng vàng!</div>
+                </div>
+
+                <!-- Mô phỏng Cây Đàn Tính Tương Tác -->
+                <div class="mt-6 bg-gradient-to-b from-amber-950 via-amber-900 to-indigoCham-dark rounded-3xl p-6 sm:p-8 text-white shadow-inner relative overflow-hidden">
+                    <div class="text-center mb-6">
+                        <span class="text-xs uppercase tracking-widest text-goldBronze-light/80">Đàn Tính Bầu Cao Lộc • Dây Tơ Truyền Thống</span>
+                        <div id="last-plucked-note" class="font-serif text-2xl sm:text-3xl font-bold text-goldBronze mt-1">Chạm dây để gảy nốt</div>
+                    </div>
+
+                    <!-- 5 Phím nốt ngũ cung (Hò - Xự - Xang - Xê - Cống) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                        <!-- Nốt 1: HÒ (C4) -->
+                        <button onclick="pluckTinhNote(0)" id="tinh-key-0" class="tinh-key group relative rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-goldBronze/40 p-4 sm:p-5 flex flex-col items-center justify-between h-44 sm:h-52 transition-all active:scale-95">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-slate-300">Phím 1</span>
+                            <!-- Dây đàn -->
+                            <div class="w-1 h-24 bg-gradient-to-b from-goldBronze-light via-goldBronze to-amber-600 rounded-full shadow group-hover:scale-x-150 transition-transform" id="string-vis-0"></div>
+                            <div class="text-center">
+                                <div class="font-serif text-xl font-bold text-goldBronze">HÒ</div>
+                                <div class="text-[11px] text-slate-300">Đồ (C4 • 261Hz)</div>
+                            </div>
+                        </button>
+
+                        <!-- Nốt 2: XỰ (D4) -->
+                        <button onclick="pluckTinhNote(1)" id="tinh-key-1" class="tinh-key group relative rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-goldBronze/40 p-4 sm:p-5 flex flex-col items-center justify-between h-44 sm:h-52 transition-all active:scale-95">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-slate-300">Phím 2</span>
+                            <div class="w-1 h-24 bg-gradient-to-b from-goldBronze-light via-goldBronze to-amber-600 rounded-full shadow group-hover:scale-x-150 transition-transform" id="string-vis-1"></div>
+                            <div class="text-center">
+                                <div class="font-serif text-xl font-bold text-goldBronze">XỰ</div>
+                                <div class="text-[11px] text-slate-300">Rê (D4 • 293Hz)</div>
+                            </div>
+                        </button>
+
+                        <!-- Nốt 3: XANG (F4) -->
+                        <button onclick="pluckTinhNote(2)" id="tinh-key-2" class="tinh-key group relative rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-goldBronze/40 p-4 sm:p-5 flex flex-col items-center justify-between h-44 sm:h-52 transition-all active:scale-95">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-slate-300">Phím 3</span>
+                            <div class="w-1 h-24 bg-gradient-to-b from-goldBronze-light via-goldBronze to-amber-600 rounded-full shadow group-hover:scale-x-150 transition-transform" id="string-vis-2"></div>
+                            <div class="text-center">
+                                <div class="font-serif text-xl font-bold text-goldBronze">XANG</div>
+                                <div class="text-[11px] text-slate-300">Pha (F4 • 349Hz)</div>
+                            </div>
+                        </button>
+
+                        <!-- Nốt 4: XÊ (G4) -->
+                        <button onclick="pluckTinhNote(3)" id="tinh-key-3" class="tinh-key group relative rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-goldBronze/40 p-4 sm:p-5 flex flex-col items-center justify-between h-44 sm:h-52 transition-all active:scale-95">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-slate-300">Phím 4</span>
+                            <div class="w-1 h-24 bg-gradient-to-b from-goldBronze-light via-goldBronze to-amber-600 rounded-full shadow group-hover:scale-x-150 transition-transform" id="string-vis-3"></div>
+                            <div class="text-center">
+                                <div class="font-serif text-xl font-bold text-goldBronze">XÊ</div>
+                                <div class="text-[11px] text-slate-300">Sol (G4 • 392Hz)</div>
+                            </div>
+                        </button>
+
+                        <!-- Nốt 5: CỐNG (A4) -->
+                        <button onclick="pluckTinhNote(4)" id="tinh-key-4" class="tinh-key col-span-2 sm:col-span-1 group relative rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-goldBronze/40 p-4 sm:p-5 flex flex-col items-center justify-between h-44 sm:h-52 transition-all active:scale-95">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-slate-300">Phím 5</span>
+                            <div class="w-1 h-24 bg-gradient-to-b from-goldBronze-light via-goldBronze to-amber-600 rounded-full shadow group-hover:scale-x-150 transition-transform" id="string-vis-4"></div>
+                            <div class="text-center">
+                                <div class="font-serif text-xl font-bold text-goldBronze">CỐNG</div>
+                                <div class="text-[11px] text-slate-300">La (A4 • 440Hz)</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-xs text-slate-300 mt-6">
+                        * Âm thanh được tổng hợp vật lý theo đặc trưng cộng hưởng bầu quả nậm khô & dây tơ đàn Tính Tày - Nùng.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= TAB 3: KỂ CHUYỆN CAO LỘC - AI STORYTELLING ================= -->
+            <div id="panel-story" class="tab-panel hidden glass-card rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="pb-6 border-b border-goldBronze/20">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigoCham text-goldBronze text-xs font-bold">GenAI Storytelling</span>
+                        <h3 class="font-serif text-2xl font-bold text-indigoCham-dark">Kể chuyện Cổ tích & Sử thi Cao Lộc</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">Chọn truyện cổ tích bản địa hoặc nhập chủ đề để AI chuyển thể song ngữ Tày - Việt kèm nhạc nền đàn Tính.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Cột điều khiển chọn truyện & giọng đọc -->
+                    <div class="lg:col-span-4 space-y-5">
+                        <div class="bg-white rounded-2xl p-5 border border-goldBronze/30 space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-indigoCham mb-2">Kho truyện cổ Cao Lộc</label>
+                                <div class="space-y-2">
+                                    <button onclick="selectStory('mau-son')" class="story-choice w-full text-left px-4 py-3 rounded-xl bg-indigoCham text-white font-semibold text-sm flex items-center justify-between">
+                                        <span>1. Sự tích Núi Mẫu Sơn (Nàng Tiên & Chàng Trai)</span>
+                                        <i data-lucide="chevron-right" class="w-4 h-4 text-goldBronze"></i>
+                                    </button>
+                                    <button onclick="selectStory('dan-tinh')" class="story-choice w-full text-left px-4 py-3 rounded-xl bg-ricePaper hover:bg-indigoCham/10 text-indigoCham-dark font-semibold text-sm flex items-center justify-between">
+                                        <span>2. Sự tích Cây Đàn Tính Tày - Nùng</span>
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="selectStory('dong-dang')" class="story-choice w-full text-left px-4 py-3 rounded-xl bg-ricePaper hover:bg-indigoCham/10 text-indigoCham-dark font-semibold text-sm flex items-center justify-between">
+                                        <span>3. Truyền thuyết Chợ Phiên Đồng Đăng</span>
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Nhập từ khóa để GenAI sáng tác truyện ngắn -->
+                            <div class="pt-3 border-t border-slate-100">
+                                <label for="custom-story-prompt" class="block text-xs font-bold uppercase text-indigoCham mb-1.5">Hoặc tạo truyện mới bằng AI:</label>
+                                <div class="flex gap-2">
+                                    <input type="text" id="custom-story-prompt" placeholder="VD: Hoa đào Mẫu Sơn, Suối bản Nùng..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-indigoCham">
+                                    <button onclick="generateCustomStory()" class="px-3.5 py-2 rounded-xl bg-jadeMountain hover:bg-jadeMountain-light text-white font-semibold text-xs shrink-0">
+                                        Tạo AI
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Tùy chọn giọng kể & Nhạc nền -->
+                            <div class="pt-3 border-t border-slate-100 space-y-3">
+                                <div>
+                                    <label for="voice-persona" class="block text-xs font-bold uppercase text-indigoCham mb-1.5">Giọng đọc AI phục dựng:</label>
+                                    <select id="voice-persona" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium">
+                                        <option value="artisan">Giọng Nghệ nhân Cao tuổi (Trầm ấm, truyền cảm)</option>
+                                        <option value="teacher">Giọng Cô giáo Bản địa (Rõ ràng, chuẩn phát âm)</option>
+                                        <option value="kid">Giọng Thiếu nhi Cao Lộc (Trong trẻo, gần gũi)</option>
+                                    </select>
+                                </div>
+                                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="story-bg-music" checked class="w-4 h-4 accent-jadeMountain rounded">
+                                    <span class="text-xs font-semibold text-indigoCham-dark">Kèm nhạc nền đàn Tính dịu nhẹ khi kể</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột hiển thị nội dung truyện song ngữ & Trình phát đọc -->
+                    <div class="lg:col-span-8">
+                        <div class="bg-white rounded-2xl p-6 sm:p-7 border border-goldBronze/30 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100">
+                                    <div>
+                                        <span class="text-xs font-bold text-jadeMountain uppercase tracking-wider">Kịch bản Song ngữ AI</span>
+                                        <h4 id="story-title" class="font-serif text-2xl font-bold text-indigoCham-dark mt-0.5">Sự tích Núi Mẫu Sơn</h4>
+                                    </div>
+                                    <button id="btn-read-story" onclick="toggleReadStory()" class="px-5 py-2.5 rounded-xl bg-indigoCham hover:bg-indigoCham-light text-goldBronze font-bold text-sm flex items-center gap-2 shadow-md transition-all">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                        <span id="btn-read-story-text">Nghe AI Kể Chuyện</span>
+                                    </button>
+                                </div>
+
+                                <!-- Nội dung các đoạn song ngữ -->
+                                <div id="story-content-area" class="space-y-4 max-h-80 overflow-y-auto pr-2">
+                                    <!-- Render bằng JS -->
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span id="story-status-indicator">Trạng thái: Sẵn sàng diễn xướng</span>
+                                <span>Chuyển ngữ: Gemini Cultural Model</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 4: TỪ ĐIỂN ÂM THANH TÀY - NÙNG ================= -->
+            <div id="panel-dict" class="tab-panel hidden glass-card rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-goldBronze/20">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-jadeMountain text-white text-xs font-bold">Ngôn ngữ Bản địa</span>
+                            <h3 class="font-serif text-2xl font-bold text-indigoCham-dark">Từ điển Âm thanh Tày - Nùng Cao Lộc</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1">Tra cứu từ vựng, thành ngữ dân gian vùng Cao Lộc kèm phiên âm và loa phát âm mẫu.</p>
+                    </div>
+
+                    <!-- Tìm kiếm -->
+                    <div class="relative w-full md:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="dict-search" oninput="filterDictionary()" placeholder="Tìm tiếng Việt hoặc tiếng Tày..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-indigoCham/20 text-sm focus:outline-none focus:ring-2 focus:ring-goldBronze">
+                    </div>
+                </div>
+
+                <!-- Bộ lọc chủ đề -->
+                <div class="flex flex-wrap gap-2 my-5">
+                    <button onclick="setDictCategory('all')" class="dict-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigoCham text-goldBronze">Tất cả</button>
+                    <button onclick="setDictCategory('greeting')" class="dict-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-indigoCham border border-slate-200">Chào hỏi & Giao tiếp</button>
+                    <button onclick="setDictCategory('nature')" class="dict-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-indigoCham border border-slate-200">Thiên nhiên Mẫu Sơn</button>
+                    <button onclick="setDictCategory('culture')" class="dict-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-indigoCham border border-slate-200">Nhạc cụ & Lễ hội</button>
+                    <button onclick="setDictCategory('idiom')" class="dict-cat-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-indigoCham border border-slate-200">Thành ngữ Dân gian</button>
+                </div>
+
+                <!-- Danh sách thẻ từ vựng -->
+                <div id="dict-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Render bằng JS -->
+                </div>
+            </div>
+
+            <!-- ================= TAB 5: BẢN ĐỒ VĂN HÓA ÂM THANH CAO LỘC (AUDIO MAP) ================= -->
+            <div id="panel-map" class="tab-panel hidden glass-card rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div class="pb-6 border-b border-goldBronze/20">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-goldBronze text-indigoCham-dark text-xs font-bold">Triển lãm Ảo</span>
+                        <h3 class="font-serif text-2xl font-bold text-indigoCham-dark">Bản đồ Văn hóa Âm thanh Cao Lộc (Audio Map)</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">Chạm vào các điểm ghim di sản trên bản đồ huyện Cao Lộc (Lạng Sơn) để khám phá làn điệu đặc trưng.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6 mt-6 items-stretch">
+                    <!-- Bản đồ minh họa tương tác SVG -->
+                    <div class="lg:col-span-7 bg-indigoCham-dark rounded-3xl p-4 sm:p-6 relative overflow-hidden min-h-[360px] flex items-center justify-center border border-goldBronze/30">
+                        <!-- SVG Địa hình & Các điểm di sản Cao Lộc -->
+                        <svg viewBox="0 0 600 400" class="w-full h-auto max-h-[380px] select-none">
+                            <!-- Nền lưới tọa độ -->
+                            <defs>
+                                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(212,175,55,0.12)" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="600" height="400" fill="url(#mapGrid)" />
+
+                            <!-- Đường biên địa giới huyện Cao Lộc cách điệu -->
+                            <path d="M90,110 Q180,45 310,60 T510,120 Q545,210 490,300 T270,350 Q130,330 85,230 Z" 
+                                  fill="rgba(46, 139, 87, 0.22)" stroke="#D4AF37" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+                            <!-- Dãy núi Mẫu Sơn -->
+                            <path d="M360,145 L405,85 L445,145 Z" fill="#2E8B57" opacity="0.7"/>
+                            <path d="M415,155 L465,75 L515,155 Z" fill="#3CB371" opacity="0.85"/>
+                            <text x="435" y="172" fill="#F3E5AB" font-size="11" font-weight="bold" text-anchor="middle">Đỉnh Mẫu Sơn (1.541m)</text>
+
+                            <!-- Dòng suối / Đường quốc lộ kết nối -->
+                            <path d="M145,140 Q230,195 280,250 T450,140" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+
+                            <!-- Điểm 1: Núi Mẫu Sơn -->
+                            <g class="cursor-pointer group" onclick="selectMapPoint('mau-son')">
+                                <circle cx="455" cy="120" r="18" fill="#D4AF37" fill-opacity="0.25" class="animate-ping"/>
+                                <circle cx="455" cy="120" r="11" fill="#D4AF37" stroke="#0F1C36" stroke-width="2.5"/>
+                                <text x="455" y="124" fill="#0F1C36" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+                            </g>
+
+                            <!-- Điểm 2: Thị trấn Đồng Đăng & Đền Mẫu -->
+                            <g class="cursor-pointer group" onclick="selectMapPoint('dong-dang')">
+                                <circle cx="175" cy="135" r="16" fill="#3CB371" fill-opacity="0.3"/>
+                                <circle cx="175" cy="135" r="11" fill="#3CB371" stroke="#0F1C36" stroke-width="2.5"/>
+                                <text x="175" y="139" fill="#0F1C36" font-size="11" font-weight="bold" text-anchor="middle">2</text>
+                                <text x="175" y="162" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Đền Mẫu Đồng Đăng</text>
+                            </g>
+
+                            <!-- Điểm 3: Bản làng Nùng Phàn Slình -->
+                            <g class="cursor-pointer group" onclick="selectMapPoint('phan-slinh')">
+                                <circle cx="290" cy="245" r="16" fill="#F59E0B" fill-opacity="0.3"/>
+                                <circle cx="290" cy="245" r="11" fill="#F59E0B" stroke="#0F1C36" stroke-width="2.5"/>
+                                <text x="290" y="249" fill="#0F1C36" font-size="11" font-weight="bold" text-anchor="middle">3</text>
+                                <text x="290" y="272" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Bản Nùng Phàn Slình</text>
+                            </g>
+
+                            <!-- Điểm 4: Thị trấn Cao Lộc -->
+                            <g class="cursor-pointer group" onclick="selectMapPoint('tt-cao-loc')">
+                                <circle cx="215" cy="295" r="16" fill="#38BDF8" fill-opacity="0.3"/>
+                                <circle cx="215" cy="295" r="11" fill="#38BDF8" stroke="#0F1C36" stroke-width="2.5"/>
+                                <text x="215" y="299" fill="#0F1C36" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+                                <text x="215" y="322" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Trung tâm Cao Lộc</text>
+                            </g>
+                        </svg>
+
+                        <div class="absolute bottom-3 left-4 right-4 flex flex-wrap justify-between items-center text-[11px] text-slate-300 bg-black/40 px-3 py-1.5 rounded-xl">
+                            <span>Bản đồ số hóa di sản Huyện Cao Lộc - Tỉnh Lạng Sơn</span>
+                            <span class="text-goldBronze">Bấm vào số (1-4) để nghe</span>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ thông tin điểm di sản được chọn -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-goldBronze/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="map-point-tag" class="px-3 py-1 rounded-full bg-jadeMountain/15 text-jadeMountain text-xs font-bold">Điểm di sản #01</span>
+                                <span class="text-xs text-slate-400">Cao Lộc, Lạng Sơn</span>
+                            </div>
+                            <h4 id="map-point-title" class="font-serif text-2xl font-bold text-indigoCham-dark">Khu Du lịch & Bản cổ Mẫu Sơn</h4>
+                            <p id="map-point-heritage" class="text-xs font-semibold text-goldBronze-dark mt-1">Di sản đặc trưng: Hát Lượn Cọi & Truyền thuyết Tiên Mẫu Sơn</p>
+
+                            <p id="map-point-desc" class="text-sm text-slate-600 leading-relaxed mt-4">
+                                Nằm ở độ cao hơn 1.500m, vùng núi Mẫu Sơn là nơi sinh sống lâu đời của đồng bào Dao, Tày, Nùng. Những làn điệu Lượn Cọi ngân vang giữa biển mây kể về tình yêu thiên nhiên và lòng hiếu khách.
+                            </p>
+
+                            <div class="mt-4 p-4 rounded-2xl bg-ricePaper border border-goldBronze/20">
+                                <div class="text-xs font-bold text-indigoCham mb-1">Câu hát tiêu biểu tại địa danh:</div>
+                                <p id="map-point-lyric" class="font-serif italic text-sm text-indigoCham-dark">
+                                    "Khửn Mẫu Sơn slương mù pây pát, tiếng đàn Tính vọng khắp non ngàn..."
+                                </p>
+                            </div>
+                        </div>
+
+                        <button onclick="playMapAudioExtract()" class="mt-6 w-full py-3.5 rounded-2xl bg-indigoCham hover:bg-indigoCham-light text-goldBronze font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                            <i data-lucide="headphones" class="w-5 h-5"></i>
+                            <span>Nghe trích đoạn âm thanh bản địa</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHẦN KIẾN TRÚC CÔNG NGHỆ AI (Dành cho thuyết trình KHKT) -->
+    <section id="kien-truc" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-indigoCham bg-goldBronze/30 px-3 py-1 rounded-full">Hồ sơ Kỹ thuật Dự án</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-indigoCham-dark mt-3">
+                Kiến trúc Hệ thống Trí tuệ Nhân tạo Sơn Ca AI
+            </h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Sự kết hợp giữa mô hình xử lý tiếng nói bản địa (Low-resource Speech AI), phân tích tín hiệu âm nhạc và AI tạo sinh đa phương thức.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Khối 1 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-indigoCham text-goldBronze flex items-center justify-center">
+                        <i data-lucide="waveform" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-indigoCham-dark">1. Speech & Audio AI</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>Whisper / Google STT Fine-tune:</strong> Huấn luyện bổ sung ngữ liệu giọng Tày, Nùng vùng Cao Lộc để nhận diện chuẩn thanh điệu bản địa.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>Librosa & PyTorch Audio:</strong> Trích xuất đường bao cao độ (Pitch Contour F0) và nhịp phách để chấm điểm hát Then & tiếng đàn Tính.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Khối 2 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-jadeMountain text-white flex items-center justify-center">
+                        <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-indigoCham-dark">2. Generative AI Core</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>Gemini API / LLM:</strong> Biên dịch văn hóa hai chiều Việt – Tày/Nùng, chuẩn hóa kịch bản truyện cổ tích và giải nghĩa từ cổ.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>AI Music & TTS:</strong> Phục dựng giọng kể nghệ nhân và hòa âm nhạc nền đàn Tính, sáo trúc dân tộc tự động.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Khối 3 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-goldBronze text-indigoCham-dark flex items-center justify-center">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-indigoCham-dark">3. Nền tảng Triển khai</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>Web App Đa nền tảng:</strong> Tương thích mượt mà trên điện thoại học sinh nội trú và máy tính phòng tin học nhà trường.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-jadeMountain shrink-0 mt-0.5"></i>
+                        <span><strong>Backend & Dữ liệu mở:</strong> Python (FastAPI), Firebase & Google Apps Script lưu trữ kho học liệu số cộng đồng.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-indigoCham-dark text-slate-300 pt-12 pb-8">
+        <div class="brocade-border -mt-12 mb-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-goldBronze text-indigoCham-dark flex items-center justify-center font-serif font-bold text-xl">S</div>
+                    <div>
+                        <div class="font-serif text-xl font-bold text-white">Sơn Ca <span class="text-goldBronze">AI</span></div>
+                        <p class="text-xs text-slate-400">Hệ thống AI bảo tồn diễn xướng Then - Đàn Tính & Truyện cổ Tày, Nùng Cao Lộc</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm">
+                    <a href="#su-menh" class="hover:text-goldBronze transition-colors">Sứ mệnh</a>
+                    <a href="#studio" class="hover:text-goldBronze transition-colors">Luyện hát Then</a>
+                    <a href="#studio" onclick="switchTab('tinh')" class="hover:text-goldBronze transition-colors">Đàn Tính Ảo</a>
+                    <a href="#kien-truc" class="hover:text-goldBronze transition-colors">Công nghệ AI</a>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-400">
+                © 2026 Dự án Sơn Ca AI – Huyện Cao Lộc, Tỉnh Lạng Sơn. Thiết kế giao thoa bản sắc văn hóa dân tộc & Trí tuệ nhân tạo.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & WEB AUDIO API ĐÀN TÍNH -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Hiển thị thông báo Toast thân thiện
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-indigoCham-dark text-white border-goldBronze',
+                success: 'bg-jadeMountain text-white border-emerald-300',
+                gold: 'bg-goldBronze text-indigoCham-dark border-indigoCham'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>✦</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Toggle Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Chuyển đổi giữa 5 Tabs trong Studio
+        function switchTab(tabName) {
+            // Dừng các âm thanh đang chạy nếu chuyển tab
+            stopSampleMelody();
+            stopStoryReading();
+
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigoCham', 'text-goldBronze', 'shadow-md');
+                btn.classList.add('bg-white', 'text-indigoCham', 'border', 'border-goldBronze/30');
+            });
+
+            const activePanel = document.getElementById(`panel-${tabName}`);
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-indigoCham', 'border', 'border-goldBronze/30');
+                activeBtn.classList.add('bg-indigoCham', 'text-goldBronze', 'shadow-md');
+            }
+        }
+
+        // =========================================================================
+        // 1. BỘ TỔNG HỢP ÂM THANH NGŨ CUNG ĐÀN TÍNH (WEB AUDIO API)
+        // =========================================================================
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Thang âm ngũ cung đàn Tính: Hò (C4), Xự (D4), Xang (F4), Xê (G4), Cống (A4)
+        const tinhNotes = [
+            { name: 'HÒ', solfege: 'Đồ (C4)', freq: 261.63 },
+            { name: 'XỰ', solfege: 'Rê (D4)', freq: 293.66 },
+            { name: 'XANG', solfege: 'Pha (F4)', freq: 349.23 },
+            { name: 'XÊ', solfege: 'Sol (G4)', freq: 392.00 },
+            { name: 'CỐNG', solfege: 'La (A4)', freq: 440.00 }
+        ];
+
+        // Mô phỏng tiếng gảy dây tơ & cộng hưởng bầu quả nậm đàn Tính
+        function playTinhSound(noteIndex, duration = 1.1, volume = 0.35) {
+            try {
+                initAudioContext();
+                const note = tinhNotes[noteIndex];
+                if (!note) return;
+
+                const now = audioCtx.currentTime;
+
+                // Dao động chính (âm cơ bản ấm áp)
+                const osc1 = audioCtx.createOscillator();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(note.freq, now);
+
+                // Dao động họa âm bậc 2 (tạo độ vang dây tơ)
+                const osc2 = audioCtx.createOscillator();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(note.freq * 2, now);
+
+                // Bộ lọc thông thấp mô phỏng thùng cộng hưởng bầu đàn Tính
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, now);
+                filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+
+                // Đường bao biên độ (Pluck envelope: bật nhanh, ngân ấm)
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.setValueAtTime(0.001, now);
+                gainNode.gain.linearRampToValueAtTime(volume, now + 0.015);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                const gainHarmonic = audioCtx.createGain();
+                gainHarmonic.gain.setValueAtTime(volume * 0.25, now);
+                gainHarmonic.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.6);
+
+                osc1.connect(filter);
+                osc2.connect(gainHarmonic);
+                gainHarmonic.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration);
+                osc2.stop(now + duration);
+            } catch (e) {
+                console.warn('AudioContext error:', e);
+            }
+        }
+
+        // =========================================================================
+        // 2. TAB 1: DỮ LIỆU & LOGIC LUYỆN HÁT THEN CÙNG AI
+        // =========================================================================
+        const songsData = {
+            'moi-trau': {
+                title: 'Điệu Then Mời Trầu (Cao Lộc)',
+                meta: 'Thể loại: Then cổ Cao Lộc • Nhịp 2/4 • Thang âm: Hò - Xự - Xang - Xê - Cống',
+                melody: [0, 2, 3, 4, 3, 2, 0, 1, 2, 3, 2, 0],
+                lyrics: [
+                    { tay: 'Slương căn pây lẩu then ơi, mả pây ăn khẩu,', viet: 'Thương nhau đi hội hát Then ơi, về cùng ăn cơm,' },
+                    { tay: 'Mạu pù Cao Lộc slương mù, pây pát bản mường.', viet: 'Núi đồi Cao Lộc sương mù, đi thăm bản mường.' },
+                    { tay: 'Cây Tính ngân vang slời sli, mời pjạu ăn trầu,', viet: 'Cây đàn Tính ngân vang lời ca, mời bạn ăn trầu,' },
+                    { tay: 'Tình pỉ noọng chắc bền lâu, pền đôi pền lứa.', viet: 'Tình anh em mãi bền lâu, nên duyên nên bạn.' }
+                ]
+            },
+            'luon-coi': {
+                title: 'Lượn Cọi Nhớ Bản Mường',
+                meta: 'Thể loại: Lượn Cọi Tày • Nhịp 4/4 khoan thai • Vùng Mẫu Sơn',
+                melody: [3, 4, 2, 3, 1, 2, 0, 2, 3, 4, 3, 2],
+                lyrics: [
+                    { tay: 'Tàng pây Mẫu Sơn cao vợi, mây trắng vờn quanh,', viet: 'Đường lên Mẫu Sơn cao vợi, mây trắng vờn quanh,' },
+                    { tay: 'Suối chảy róc rách bên đồi, hoa đào nở thắm.', viet: 'Suối chảy róc rách bên đồi, hoa đào nở thắm.' },
+                    { tay: 'Noọng ơi nhớ lấy câu lượn, đừng quên tiếng Tày,', viet: 'Em ơi nhớ lấy câu lượn, đừng quên tiếng Tày,' },
+                    { tay: 'Giữ hồn dân tộc mai sau, rạng ngời quê hương.', viet: 'Giữ hồn dân tộc mai sau, rạng ngời quê hương.' }
+                ]
+            },
+            'hat-sli': {
+                title: 'Hát Sli Giao Duyên Chợ Phiên',
+                meta: 'Thể loại: Sli Nùng Phàn Slình • Đối đáp giao duyên Đồng Đăng',
+                melody: [2, 3, 4, 4, 3, 2, 3, 1, 0, 1, 2, 0],
+                lyrics: [
+                    { tay: 'Phiên chợ Đồng Đăng đông vui, áo chàm rực rỡ,', viet: 'Phiên chợ Đồng Đăng đông vui, áo chàm rực rỡ,' },
+                    { tay: 'Gặp pỉ bên cầu Kỳ Cùng, cất tiếng hát Sli.', viet: 'Gặp anh bên cầu Kỳ Cùng, cất tiếng hát Sli.' },
+                    { tay: 'Lời Sli ngọt tựa mật ong, ấm lòng mùa đông,', viet: 'Lời Sli ngọt tựa mật ong, ấm lòng mùa đông,' },
+                    { tay: 'Hẹn mùa xuân tới lại về, chung câu hát giao duyên.', viet: 'Hẹn mùa xuân tới lại về, chung câu hát giao duyên.' }
+                ]
+            }
+        };
+
+        let currentSongKey = 'moi-trau';
+        let sampleInterval = null;
+        let isPlayingSample = false;
+
+        function loadSong(key) {
+            stopSampleMelody();
+            currentSongKey = key;
+            const song = songsData[key];
+            document.getElementById('song-title').textContent = song.title;
+            document.getElementById('song-meta').textContent = song.meta;
+
+            const container = document.getElementById('lyrics-container');
+            container.innerHTML = song.lyrics.map((line, idx) => `
+                <div id="lyric-line-${idx}" class="p-3 rounded-xl bg-white/5 border border-white/10 transition-all">
+                    <p class="font-serif text-base sm:text-lg font-semibold text-goldBronze-light">${line.tay}</p>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">${line.viet}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleSampleMelody() {
+            if (isPlayingSample) {
+                stopSampleMelody();
+            } else {
+                startSampleMelody();
+            }
+        }
+
+        function startSampleMelody() {
+            isPlayingSample = true;
+            const btnText = document.getElementById('btn-play-sample-text');
+            btnText.textContent = 'Dừng nhạc mẫu';
+            const song = songsData[currentSongKey];
+            let step = 0;
+
+            showToast(`Đang phát giai điệu đàn Tính: ${song.title}`, 'gold');
+
+            sampleInterval = setInterval(() => {
+                const noteIdx = song.melody[step % song.melody.length];
+                playTinhSound(noteIdx, 0.9, 0.3);
+
+                document.getElementById('current-note-display').textContent = `Nốt đang gảy: ${tinhNotes[noteIdx].name} (${tinhNotes[noteIdx].solfege})`;
+
+                // Highlight dòng karaoke tương ứng
+                const lineIdx = Math.floor((step % song.melody.length) / 3);
+                song.lyrics.forEach((_, i) => {
+                    const el = document.getElementById(`lyric-line-${i}`);
+                    if (el) {
+                        if (i === lineIdx) {
+                            el.classList.add('bg-goldBronze/20', 'border-goldBronze');
+                        } else {
+                            el.classList.remove('bg-goldBronze/20', 'border-goldBronze');
+                        }
+                    }
+                });
+
+                step++;
+            }, 650);
+        }
+
+        function stopSampleMelody() {
+            isPlayingSample = false;
+            if (sampleInterval) {
+                clearInterval(sampleInterval);
+                sampleInterval = null;
+            }
+            const btnText = document.getElementById('btn-play-sample-text');
+            if (btnText) btnText.textContent = 'Nghe nhạc Tính mẫu';
+            const noteDisplay = document.getElementById('current-note-display');
+            if (noteDisplay) noteDisplay.textContent = 'Nốt hiện tại: Sẵn sàng';
+        }
+
+        // Thu âm luyện hát & Chấm điểm AI mô phỏng
+        let isRecording = false;
+        let recordTimerInterval = null;
+        let recordSeconds = 0;
+        let mediaStream = null;
+
+        async function toggleSingRecording() {
+            if (!isRecording) {
+                isRecording = true;
+                recordSeconds = 0;
+                document.getElementById('recording-visualizer').classList.remove('hidden');
+                document.getElementById('record-status-title').textContent = 'Đang thu âm & phân tích sóng giọng...';
+                document.getElementById('record-status-desc').textContent = 'Hãy hát theo lời Then phía trên, sau đó bấm lại để chấm điểm';
+                document.getElementById('btn-record-sing').classList.add('animate-pulse');
+
+                // Thử truy cập micro thật nếu người dùng cho phép
+                try {
+                    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    }
+                } catch (err) {
+                    // Fallback chạy mượt mà ngay cả khi không cấp quyền micro
+                }
+
+                recordTimerInterval = setInterval(() => {
+                    recordSeconds++;
+                    const mins = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+                    const secs = String(recordSeconds % 60).padStart(2, '0');
+                    document.getElementById('record-timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+            } else {
+                // Dừng thu âm & trả điểm AI
+                isRecording = false;
+                clearInterval(recordTimerInterval);
+                if (mediaStream) {
+                    mediaStream.getTracks().forEach(t => t.stop());
+                    mediaStream = null;
+                }
+
+                document.getElementById('recording-visualizer').classList.add('hidden');
+                document.getElementById('btn-record-sing').classList.remove('animate-pulse');
+                document.getElementById('record-status-title').textContent = 'Hoàn tất phân tích diễn xướng!';
+                document.getElementById('record-status-desc').textContent = 'Bấm Micro để luyện tập lượt tiếp theo';
+
+                evaluateSingingAI();
+            }
+        }
+
+        function evaluateSingingAI() {
+            // Tính điểm thông minh dựa trên thời lượng thu âm kết hợp ngẫu nhiên tự nhiên
+            const baseBonus = Math.min(recordSeconds * 2, 10);
+            const pitch = Math.min(98, 80 + Math.floor(Math.random() * 12) + Math.floor(baseBonus / 2));
+            const rhythm = Math.min(97, 78 + Math.floor(Math.random() * 14) + Math.floor(baseBonus / 2));
+            const pronounce = Math.min(96, 76 + Math.floor(Math.random() * 15) + Math.floor(baseBonus / 2));
+            const total = Math.round((pitch + rhythm + pronounce) / 3);
+
+            document.getElementById('score-total').innerHTML = `${total}<span class="text-lg text-slate-400">/100</span>`;
+            document.getElementById('score-pitch-text').textContent = `${pitch}%`;
+            document.getElementById('score-pitch-bar').style.width = `${pitch}%`;
+            document.getElementById('score-rhythm-text').textContent = `${rhythm}%`;
+            document.getElementById('score-rhythm-bar').style.width = `${rhythm}%`;
+            document.getElementById('score-pronounce-text').textContent = `${pronounce}%`;
+            document.getElementById('score-pronounce-bar').style.width = `${pronounce}%`;
+
+            let badge = 'Hạt giống Văn hóa';
+            let feedback = 'Giọng hát mộc mạc, giữ nhịp tốt! Bạn hãy chú ý ngân dài hơn ở chữ "ơi" và phát âm tròn rõ phụ âm kép "sl" trong từ "slương" nhé.';
+            if (total >= 90) {
+                badge = '🏆 Nghệ nhân Trẻ Cao Lộc';
+                feedback = 'Xuất sắc! Cao độ luyến láy ngũ cung hòa quyện rất mượt với tiếng đàn Tính, phát âm tiếng Tày bản địa chuẩn xác và giàu cảm xúc.';
+            } else if (total >= 83) {
+                badge = '🌟 Sơn Ca Triển Vọng';
+                feedback = 'Rất tốt! Bạn đã nắm vững giai điệu chính của làn điệu. Thử nhấn nhá thêm ở cuối mỗi câu để đậm chất diễn xướng Cao Lộc hơn.';
+            }
+
+            document.getElementById('ai-badge').textContent = badge;
+            document.getElementById('score-rank').textContent = `Danh hiệu đạt được: ${badge}`;
+            document.getElementById('ai-feedback-text').textContent = feedback;
+
+            showToast(`Chấm điểm hoàn tất: ${total}/100 điểm (${badge})`, 'success');
+        }
+
+        // =========================================================================
+        // 3. TAB 2: GIA SƯ ĐÀN TÍNH ẢO
+        // =========================================================================
+        const tutorialSequence = [0, 2, 3, 4, 3, 2, 0]; // Hò - Xang - Xê - Cống - Xê - Xang - Hò
+        let tutorialStep = -1;
+
+        function pluckTinhNote(index) {
+            playTinhSound(index, 1.2, 0.45);
+            const note = tinhNotes[index];
+            document.getElementById('last-plucked-note').textContent = `Nốt ${note.name} • ${note.solfege}`;
+
+            // Hiệu ứng rung dây đàn
+            const stringEl = document.getElementById(`string-vis-${index}`);
+            if (stringEl) {
+                stringEl.classList.remove('plucking');
+                void stringEl.offsetWidth; // trigger reflow
+                stringEl.classList.add('plucking');
+            }
+
+            // Kiểm tra nếu đang ở chế độ tập bài mẫu
+            if (tutorialStep >= 0 && tutorialStep < tutorialSequence.length) {
+                const expected = tutorialSequence[tutorialStep];
+                if (index === expected) {
+                    tutorialStep++;
+                    updateTutorialUI();
+                    if (tutorialStep >= tutorialSequence.length) {
+                        document.getElementById('tutorial-status').textContent = '🎉 Tuyệt vời! Bạn đã gảy đúng trọn vẹn khúc dạo Then!';
+                        showToast('Chúc mừng! Bạn đã hoàn thành bài tập đàn Tính!', 'success');
+                        tutorialStep = -1;
+                        clearTutorialHighlights();
+                    }
+                } else {
+                    document.getElementById('tutorial-status').textContent = `Chưa đúng nhịp! Hãy bấm phím ${tinhNotes[expected].name} (Phím ${expected + 1})`;
+                }
+            }
+        }
+
+        function startTinhTutorial() {
+            tutorialStep = 0;
+            document.getElementById('tinh-tutorial-bar').classList.remove('hidden');
+            updateTutorialUI();
+            showToast('Bắt đầu chế độ Gia sư Đàn Tính: Gảy theo phím sáng vàng!', 'gold');
+        }
+
+        function updateTutorialUI() {
+            const seqContainer = document.getElementById('tutorial-sequence-display');
+            seqContainer.innerHTML = tutorialSequence.map((nIdx, idx) => {
+                let style = 'bg-white/10 text-slate-300';
+                if (idx < tutorialStep) style = 'bg-jadeMountain text-white';
+                else if (idx === tutorialStep) style = 'bg-goldBronze text-indigoCham-dark ring-2 ring-white';
+                return `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${style}">${tinhNotes[nIdx].name}</span>`;
+            }).join('');
+
+            clearTutorialHighlights();
+            if (tutorialStep >= 0 && tutorialStep < tutorialSequence.length) {
+                const targetKey = document.getElementById(`tinh-key-${tutorialSequence[tutorialStep]}`);
+                if (targetKey) {
+                    targetKey.classList.add('ring-4', 'ring-goldBronze', 'bg-goldBronze/25');
+                }
+                document.getElementById('tutorial-status').textContent = `Tiếp theo: Bấm phím ${tinhNotes[tutorialSequence[tutorialStep]].name} (Phím ${tutorialSequence[tutorialStep] + 1})`;
+            }
+        }
+
+        function clearTutorialHighlights() {
+            for (let i = 0; i < 5; i++) {
+                const key = document.getElementById(`tinh-key-${i}`);
+                if (key) key.classList.remove('ring-4', 'ring-goldBronze', 'bg-goldBronze/25');
+            }
+        }
+
+        function playAutoTinhDemo() {
+            showToast('AI đang gảy mẫu khúc dạo Then Cao Lộc...', 'info');
+            tutorialSequence.forEach((noteIdx, i) => {
+                setTimeout(() => {
+                    pluckTinhNote(noteIdx);
+                }, i * 480);
+            });
+        }
+
+        // Hỗ trợ gảy đàn Tính bằng bàn phím máy tính (phím 1-5)
+        document.addEventListener('keydown', (e) => {
+            const tinhPanel = document.getElementById('panel-tinh');
+            if (tinhPanel && !tinhPanel.classList.contains('hidden')) {
+                if (['1', '2', '3', '4', '5'].includes(e.key)) {
+                    pluckTinhNote(parseInt(e.key, 10) - 1);
+                }
+            }
+        });
+
+        // =========================================================================
+        // 4. TAB 3: KỂ CHUYỆN CAO LỘC - AI STORYTELLING
+        // =========================================================================
+        const storiesData = {
+            'mau-son': {
+                title: 'Sự tích Núi Mẫu Sơn (Nàng Tiên & Chàng Trai)',
+                paragraphs: [
+                    {
+                        tay: 'Tẻo pỉ noọng ơi, xưa lắc xưa lơ ở vùng đất Cao Lộc có dãy núi cao chạm mây trời, quanh năm sương trắng phủ mờ.',
+                        viet: 'Hỡi anh em bạn bè ơi, ngày xửa ngày xưa ở vùng đất Cao Lộc có dãy núi cao chạm mây trời, quanh năm sương trắng phủ mờ.'
+                    },
+                    {
+                        tay: 'Có nàng tiên út trên trời xuống dạo chơi, đem lòng thương mến chàng trai người Tày hiền lành, cần cù khai khẩn nương đồi.',
+                        viet: 'Có nàng tiên út trên trời xuống dạo chơi, đem lòng thương mến chàng trai người Tày hiền lành, cần cù khai khẩn nương đồi.'
+                    },
+                    {
+                        tay: 'Nàng ở lại trần gian dạy dân bản trồng chè tuyết, cất rượu men lá và hát điệu Lượn Cọi vang vọng khắp núi rừng Mẫu Sơn.',
+                        viet: 'Nàng ở lại trần gian dạy dân bản trồng chè tuyết, cất rượu men lá và hát điệu Lượn Cọi vang vọng khắp núi rừng Mẫu Sơn.'
+                    }
+                ]
+            },
+            'dan-tinh': {
+                title: 'Sự tích Cây Đàn Tính Tày - Nùng',
+                paragraphs: [
+                    {
+                        tay: 'Ngày xưa có chàng trai mồ côi tên là Bế Văn Khảm, tiếng hát hay đến nỗi chim rừng ngừng hót, suối ngừng trôi để lắng nghe.',
+                        viet: 'Ngày xưa có chàng trai mồ côi tên là Bế Văn Khảm, tiếng hát hay đến nỗi chim rừng ngừng hót, suối ngừng trôi để lắng nghe.'
+                    },
+                    {
+                        tay: 'Thương chàng đơn độc, Bụt ban cho quả bầu nậm khô, thân gỗ dâu rừng và sợi tơ tằm óng ánh để ghép thành cây đàn Tính.',
+                        viet: 'Thương chàng đơn độc, Bụt ban cho quả bầu nậm khô, thân gỗ dâu rừng và sợi tơ tằm óng ánh để ghép thành cây đàn Tính.'
+                    },
+                    {
+                        tay: 'Từ đó, mỗi khi bản làng Cao Lộc vào hội Lồng Tồng, tiếng đàn Tính lại cất lên kết nối đất trời và lòng người.',
+                        viet: 'Từ đó, mỗi khi bản làng Cao Lộc vào hội Lồng Tồng, tiếng đàn Tính lại cất lên kết nối đất trời và lòng người.'
+                    }
+                ]
+            },
+            'dong-dang': {
+                title: 'Truyền thuyết Chợ Phiên Đồng Đăng',
+                paragraphs: [
+                    {
+                        tay: 'Đồng Đăng có phố Kỳ Lừa, có nàng Tô Thị, có chùa Tam Thanh – câu ca ấy đã đi vào tâm thức bao thế hệ người xứ Lạng.',
+                        viet: 'Đồng Đăng có phố Kỳ Lừa, có nàng Tô Thị, có chùa Tam Thanh – câu ca ấy đã đi vào tâm thức bao thế hệ người xứ Lạng.'
+                    },
+                    {
+                        tay: 'Mỗi phiên chợ vùng biên, đồng bào Tày, Nùng từ khắp các xã Cao Lộc lại khoác bộ áo chàm mới tinh tươm xuống chợ giao duyên.',
+                        viet: 'Mỗi phiên chợ vùng biên, đồng bào Tày, Nùng từ khắp các xã Cao Lộc lại khoác bộ áo chàm mới tinh tươm xuống chợ giao duyên.'
+                    }
+                ]
+            }
+        };
+
+        let currentStory = storiesData['mau-son'];
+        let isReadingStory = false;
+        let storyBgInterval = null;
+
+        function selectStory(key) {
+            stopStoryReading();
+            currentStory = storiesData[key];
+            renderStory(currentStory);
+        }
+
+        function generateCustomStory() {
+            const prompt = document.getElementById('custom-story-prompt').value.trim();
+            if (!prompt) {
+                showToast('Vui lòng nhập từ khóa chủ đề truyện cổ Cao Lộc!', 'info');
+                return;
+            }
+            stopStoryReading();
+            currentStory = {
+                title: `Truyện kể AI: Huyền tích "${prompt}" vùng Cao Lộc`,
+                paragraphs: [
+                    {
+                        tay: `Ở bản làng Cao Lộc yên bình, người già vẫn kể nhau nghe câu chuyện về ${prompt} gắn liền với mùa hoa đào nở rộ.`,
+                        viet: `Ở bản làng Cao Lộc yên bình, người già vẫn kể nhau nghe câu chuyện về ${prompt} gắn liền với mùa hoa đào nở rộ.`
+                    },
+                    {
+                        tay: `Tiếng đàn Tính vang lên bên bếp lửa hồng, nhắc nhở thế hệ trẻ luôn tự hào và gìn giữ bản sắc quê hương Lạng Sơn.`,
+                        viet: `Tiếng đàn Tính vang lên bên bếp lửa hồng, nhắc nhở thế hệ trẻ luôn tự hào và gìn giữ bản sắc quê hương Lạng Sơn.`
+                    }
+                ]
+            };
+            renderStory(currentStory);
+            showToast('GenAI đã khởi tạo kịch bản truyện cổ song ngữ mới!', 'success');
+        }
+
+        function renderStory(story) {
+            document.getElementById('story-title').textContent = story.title;
+            const area = document.getElementById('story-content-area');
+            area.innerHTML = story.paragraphs.map((p, idx) => `
+                <div id="story-para-${idx}" class="p-4 rounded-2xl bg-ricePaper border border-goldBronze/20 transition-all">
+                    <p class="font-serif text-base font-bold text-indigoCham mb-1.5">✦ ${p.tay}</p>
+                    <p class="text-sm text-slate-600 leading-relaxed">${p.viet}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleReadStory() {
+            if (isReadingStory) {
+                stopStoryReading();
+            } else {
+                startStoryReading();
+            }
+        }
+
+        function startStoryReading() {
+            isReadingStory = true;
+            document.getElementById('btn-read-story-text').textContent = 'Dừng kể chuyện';
+            document.getElementById('story-status-indicator').textContent = 'Trạng thái: AI đang diễn xướng kể chuyện...';
+
+            // Nhạc nền đàn Tính nhẹ nhàng nếu được chọn
+            if (document.getElementById('story-bg-music').checked) {
+                const bgNotes = [0, 2, 3, 2, 4, 3, 2, 0];
+                let step = 0;
+                storyBgInterval = setInterval(() => {
+                    playTinhSound(bgNotes[step % bgNotes.length], 1.4, 0.14);
+                    step++;
+                }, 900);
+            }
+
+            // Dùng Web Speech API đọc tiếng Việt nếu trình duyệt hỗ trợ
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const fullText = currentStory.paragraphs.map(p => p.viet).join(' ');
+                const utterance = new SpeechSynthesisUtterance(fullText);
+                utterance.lang = 'vi-VN';
+
+                const persona = document.getElementById('voice-persona').value;
+                if (persona === 'artisan') {
+                    utterance.rate = 0.88;
+                    utterance.pitch = 0.85;
+                } else if (persona === 'kid') {
+                    utterance.rate = 1.05;
+                    utterance.pitch = 1.25;
+                } else {
+                    utterance.rate = 0.96;
+                    utterance.pitch = 1.0;
+                }
+
+                utterance.onend = () => stopStoryReading();
+                utterance.onerror = () => stopStoryReading();
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function stopStoryReading() {
+            isReadingStory = false;
+            if (storyBgInterval) {
+                clearInterval(storyBgInterval);
+                storyBgInterval = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const btnText = document.getElementById('btn-read-story-text');
+            if (btnText) btnText.textContent = 'Nghe AI Kể Chuyện';
+            const status = document.getElementById('story-status-indicator');
+            if (status) status.textContent = 'Trạng thái: Sẵn sàng diễn xướng';
+        }
+
+        // =========================================================================
+        // 5. TAB 4: TỪ ĐIỂN ÂM THANH TÀY - NÙNG CAO LỘC
+        // =========================================================================
+        const dictionaryData = [
+            { tay: 'Slương căn', phonetic: '/Sương căn/', viet: 'Thương nhau, yêu quý nhau', cat: 'greeting', example: 'Pỉ noọng slương căn (Anh em thương yêu nhau)' },
+            { tay: 'Mạu pù', phonetic: '/Mạo pù/', viet: 'Núi đồi, non cao', cat: 'nature', example: 'Mạu pù Cao Lộc quanh năm xanh tốt' },
+            { tay: 'Cây Tính', phonetic: '/Cây Tính/', viet: 'Đàn Tính (nhạc cụ truyền thống)', cat: 'culture', example: 'Gảy cây Tính hát điệu Then cổ' },
+            { tay: 'Khẩu slí', phonetic: '/Khẩu slí/', viet: 'Xôi nếp cẩm / Xôi ngũ sắc', cat: 'culture', example: 'Ngày lễ hội bản làng đồ khẩu slí thơm dẻo' },
+            { tay: 'Pây pát', phonetic: '/Pây pát/', viet: 'Đi chơi hội, đi thăm bản', cat: 'greeting', example: 'Xuân về rủ nhau pây pát chợ phiên Đồng Đăng' },
+            { tay: 'Slời sli', phonetic: '/Slời sli/', viet: 'Lời hát Sli giao duyên', cat: 'culture', example: 'Cất slời sli vang vọng núi rừng xứ Lạng' },
+            { tay: 'Nặm bo', phonetic: '/Nặm bo/', viet: 'Nước suối nguồn trong mát', cat: 'nature', example: 'Nặm bo chảy từ đỉnh Mẫu Sơn xuống bản' },
+            { tay: 'Áo chàm', phonetic: '/Áo chàm/', viet: 'Trang phục nhuộm chàm truyền thống', cat: 'culture', example: 'Người Tày, Nùng tự hào mặc áo chàm ngày hội' },
+            { tay: 'Cần có gốc, cây có cội', phonetic: '/Thành ngữ Tày/', viet: 'Con người luôn phải nhớ về cội nguồn tổ tiên', cat: 'idiom', example: 'Thành ngữ giáo dục lòng biết ơn nguồn cội' }
+        ];
+
+        let activeDictCat = 'all';
+
+        function setDictCategory(cat) {
+            activeDictCat = cat;
+            document.querySelectorAll('.dict-cat-btn').forEach(btn => {
+                btn.classList.remove('bg-indigoCham', 'text-goldBronze');
+                btn.classList.add('bg-white', 'text-indigoCham', 'border', 'border-slate-200');
+            });
+            event.target.classList.remove('bg-white', 'text-indigoCham', 'border', 'border-slate-200');
+            event.target.classList.add('bg-indigoCham', 'text-goldBronze');
+            filterDictionary();
+        }
+
+        function filterDictionary() {
+            const query = document.getElementById('dict-search').value.toLowerCase().trim();
+            const filtered = dictionaryData.filter(item => {
+                const matchCat = activeDictCat === 'all' || item.cat === activeDictCat;
+                const matchText = item.tay.toLowerCase().includes(query) || item.viet.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            const grid = document.getElementById('dict-grid');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl p-5 border border-goldBronze/25 hover:border-goldBronze shadow-sm transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-indigoCham-dark">${item.tay}</h4>
+                                <span class="text-xs font-medium text-jadeMountain">${item.phonetic}</span>
+                            </div>
+                            <button onclick="pronounceTayWord('${item.tay}', '${item.viet}')" class="w-10 h-10 rounded-xl bg-indigoCham/10 hover:bg-indigoCham hover:text-goldBronze text-indigoCham flex items-center justify-center transition-colors shrink-0" title="Nghe phát âm">
+                                <i data-lucide="volume-2" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800 mt-3">${item.viet}</p>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mt-3 pt-2.5 border-t border-slate-100">VD: ${item.example}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function pronounceTayWord(tay, viet) {
+            playTinhSound(3, 0.5, 0.2);
+            showToast(`Phát âm chuẩn Cao Lộc: "${tay}" — Nghĩa: ${viet}`, 'gold');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(`${tay}. Nghĩa là ${viet}`);
+                u.lang = 'vi-VN';
+                u.rate = 0.92;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // =========================================================================
+        // 6. TAB 5: BẢN ĐỒ VĂN HÓA ÂM THANH CAO LỘC (AUDIO MAP)
+        // =========================================================================
+        const mapPointsData = {
+            'mau-son': {
+                tag: 'Điểm di sản #01',
+                title: 'Khu Du lịch & Bản cổ Mẫu Sơn',
+                heritage: 'Di sản đặc trưng: Hát Lượn Cọi & Truyền thuyết Tiên Mẫu Sơn',
+                desc: 'Nằm ở độ cao hơn 1.500m, vùng núi Mẫu Sơn là nơi sinh sống lâu đời của đồng bào Dao, Tày, Nùng. Những làn điệu Lượn Cọi ngân vang giữa biển mây kể về tình yêu thiên nhiên và lòng hiếu khách.',
+                lyric: '"Khửn Mẫu Sơn slương mù pây pát, tiếng đàn Tính vọng khắp non ngàn..."',
+                notes: [3, 4, 2, 3, 0]
+            },
+            'dong-dang': {
+                tag: 'Điểm di sản #02',
+                title: 'Đền Mẫu Đồng Đăng & Chợ Phiên',
+                heritage: 'Di sản đặc trưng: Diễn xướng Hát Then Cầu An & Hát Sli Chợ Phiên',
+                desc: 'Thị trấn vùng biên Đồng Đăng là trung tâm giao thoa văn hóa sầm uất của huyện Cao Lộc. Vào dịp lễ hội đầu xuân, các đội hát Then, đàn Tính quy tụ biểu diễn thu hút đông đảo nhân dân và du khách.',
+                lyric: '"Đồng Đăng có phố Kỳ Lừa, tiếng đàn Tính ngân vang đón bạn phương xa..."',
+                notes: [0, 2, 3, 4, 3]
+            },
+            'phan-slinh': {
+                tag: 'Điểm di sản #03',
+                title: 'Không gian Văn hóa Nùng Phàn Slình',
+                heritage: 'Di sản đặc trưng: Hát Sli Giao Duyên & Lễ hội Lồng Tồng',
+                desc: 'Các xã vùng cao Cao Lộc lưu giữ trọn vẹn làn điệu Sli của người Nùng Phàn Slình với lối hát đối đáp ứng tác thông minh, mộc mạc mà sâu lắng tình người.',
+                lyric: '"Cất tiếng Sli trao duyên bên suối, hẹn mùa trăng sau lại gặp nhau..."',
+                notes: [2, 3, 1, 2, 0]
+            },
+            'tt-cao-loc': {
+                tag: 'Điểm di sản #04',
+                title: 'Trường học & CLB Bảo tồn Dân ca Cao Lộc',
+                heritage: 'Di sản đặc trưng: Truyền dạy Đàn Tính & Hát Then cho thế hệ trẻ',
+                desc: 'Nơi triển khai mô hình Sơn Ca AI vào các giờ học Giáo dục địa phương, giúp học sinh THCS/THPT nội trú rèn luyện giọng hát Then và thực hành gảy đàn Tính mỗi ngày.',
+                lyric: '"Tuổi trẻ Cao Lộc tự hào tiếp nối khúc hát Then - tiếng đàn Tính quê hương..."',
+                notes: [0, 1, 2, 3, 4]
+            }
+        };
+
+        let currentMapPoint = mapPointsData['mau-son'];
+
+        function selectMapPoint(key) {
+            currentMapPoint = mapPointsData[key];
+            document.getElementById('map-point-tag').textContent = currentMapPoint.tag;
+            document.getElementById('map-point-title').textContent = currentMapPoint.title;
+            document.getElementById('map-point-heritage').textContent = currentMapPoint.heritage;
+            document.getElementById('map-point-desc').textContent = currentMapPoint.desc;
+            document.getElementById('map-point-lyric').textContent = currentMapPoint.lyric;
+
+            playTinhSound(currentMapPoint.notes[0], 0.7, 0.3);
+            showToast(`Đã chọn địa danh: ${currentMapPoint.title}`, 'info');
+        }
+
+        function playMapAudioExtract() {
+            showToast(`Đang phát trích đoạn âm thanh tại: ${currentMapPoint.title}`, 'gold');
+            currentMapPoint.notes.forEach((nIdx, i) => {
+                setTimeout(() => playTinhSound(nIdx, 0.9, 0.35), i * 450);
+            });
+        }
+
+        // Khởi tạo dữ liệu ban đầu khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSong('moi-trau');
+            renderStory(currentStory);
+            filterDictionary();
+        });
+    </script>
+</body>
+</html>
